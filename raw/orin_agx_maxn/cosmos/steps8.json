@@ -1,0 +1,85 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "Orin",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/cosmos/checkpoints/cosmos3edge_droid",
+    "device": "auto",
+    "steps": 8,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "image": "640x540",
+    "actions": 32,
+    "action_space": "joint_pos",
+    "instruction": "pick up the red block and place it in the bowl",
+    "warmup": 1,
+    "repeat": 3,
+    "power": "auto",
+    "json": "/home/user/results/orin_agx_maxn/cosmos/steps8.json",
+    "nccl": false,
+    "count_flops": false,
+    "decode_video": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "preprocess": {
+      "n": 3,
+      "p50_ms": 16.555670998059213,
+      "p99_ms": 19.09753520565573,
+      "min_ms": 14.740504004294053,
+      "max_ms": 19.1494099854026,
+      "times_ms": [
+        19.15,
+        16.56,
+        14.74
+      ],
+      "peak_mem_GB": 8.148731392,
+      "energy_J_p50": 0.31405710547214377,
+      "avg_W_p50": 18.96976,
+      "rails_W": {
+        "VDD_GPU_SOC": 6.42816,
+        "VDD_CPU_CV": 4.0176,
+        "VIN_SYS_5V0": 6.5208,
+        "VDDQ_VDD2_1V8AO": 2.0032
+      }
+    },
+    "generate[32 actions x 8 steps, 640x540]": {
+      "n": 3,
+      "p50_ms": 7667.993394978112,
+      "p99_ms": 7672.6520592177985,
+      "min_ms": 7655.983245989773,
+      "max_ms": 7672.7471339982,
+      "times_ms": [
+        7672.75,
+        7667.99,
+        7655.98
+      ],
+      "peak_mem_GB": 8.680762368,
+      "energy_J_p50": 413.54406982222145,
+      "avg_W_p50": 53.95318562192233,
+      "rails_W": {
+        "VDD_GPU_SOC": 37.57075854014598,
+        "VDD_CPU_CV": 1.4141150364963502,
+        "VIN_SYS_5V0": 10.468989197080292,
+        "VDDQ_VDD2_1V8AO": 4.523284087591242
+      }
+    }
+  },
+  "results": {
+    "action_shape": [
+      33,
+      8
+    ],
+    "load_s": 6.878599166870117,
+    "actions_per_chunk": 32,
+    "seconds_of_motion_per_chunk": 2.1333333333333333
+  },
+  "model": "Cosmos3-Edge-Policy-DROID"
+}

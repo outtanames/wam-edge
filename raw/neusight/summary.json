@@ -1,0 +1,83 @@
+{
+ "note": "NeuSight (ASPLOS'25, github scai-tech/NeuSight @6945927) run on the Thor; target: its bundled BERT-large config (24 layers, width 1024, 16 heads, 4096 hidden = the V-JEPA 2-AC predictor's shape), batch 100, inference, full precision. Device files built from torch.cuda.get_device_properties plus measured bandwidth and fp32 matmul peak. Measured = BertLMHeadModel with the same config, random weights, median of 5.",
+ "device_files": {
+  "AGX_Orin_MAXN": {
+   "Dev_Mem": 64,
+   "Mem_Bw": 190,
+   "Num_Sm": 16,
+   "Core_Per_SM": 128,
+   "Freq": 1300,
+   "SingleFLOPs": 3475,
+   "L2Cache": 4
+  },
+  "AGX_Thor_MAXN": {
+   "Dev_Mem": 128,
+   "Mem_Bw": 256,
+   "Num_Sm": 20,
+   "Core_Per_SM": 128,
+   "Freq": 1575,
+   "SingleFLOPs": 6370,
+   "L2Cache": 32
+  }
+ },
+ "measured_s": {
+  "orin_maxn": {
+   "fp32_seq258": 6.258,
+   "fp32_seq512": 12.438,
+   "fp16_seq258": 0.825,
+   "fp16_seq512": 1.873,
+   "vjepa_predictor_fp32_ctx1": 6.429,
+   "vjepa_predictor_fp32_ctx2": 12.443
+  },
+  "thor_maxn": {
+   "fp32_seq258": 4.322,
+   "fp32_seq512": 9.078,
+   "fp16_seq258": 0.615,
+   "fp16_seq512": 1.49,
+   "vjepa_predictor_fp32_ctx1": 4.2,
+   "vjepa_predictor_fp32_ctx2": 8.444
+  }
+ },
+ "predicted_s": {
+  "orin_maxn": {
+   "neusight": {
+    "seq258": 5.847,
+    "seq512": 12.787
+   },
+   "roofline": {
+    "seq258": 5.266,
+    "seq512": 11.448
+   },
+   "habitat": {
+    "seq258": 1.253,
+    "seq512": 4.971
+   }
+  },
+  "thor_maxn": {
+   "neusight": {
+    "seq258": 9.152,
+    "seq512": 25.049
+   },
+   "roofline": {
+    "seq258": 2.998,
+    "seq512": 6.601
+   },
+   "habitat": {
+    "seq258": 1.181,
+    "seq512": 3.327
+   }
+  }
+ },
+ "sensitivity_thor_seq258_s": {
+  "as_measured": 9.152,
+  "L2Cache=4": 3.245,
+  "Num_Sm=16": 9.141,
+  "Freq=1300": 9.152,
+  "Mem_Bw=190": 7.256,
+  "SingleFLOPs=3475": 8.773,
+  "orin_like(L2,SM,freq,bw)": 3.462,
+  "Num_Sm=60": 8.008,
+  "SingleFLOPs=20000": 2.648,
+  "measured": 4.322
+ }
+}

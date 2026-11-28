@@ -1,0 +1,102 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "Orin",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MODE_30W 2",
+    "model": "DINO-WM (pusht)"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+    "device": "auto",
+    "dtype": "fp16",
+    "samples": 100,
+    "rollout": 2,
+    "cem_steps": 3,
+    "warmup": 1,
+    "repeat": 3,
+    "chunk": 0,
+    "power": "auto",
+    "json": "/dev/shm/user/harness/results/orin_agx_30W/roofline/dinowm_roofline.json",
+    "no_plan": true,
+    "roofline": true
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "encode[3+1 frames]": {
+      "n": 3,
+      "p50_ms": 25.318702013464645,
+      "p99_ms": 26.522319384093862,
+      "min_ms": 25.065163004910573,
+      "max_ms": 26.54688300390262,
+      "times_ms": [
+        26.55,
+        25.07,
+        25.32
+      ],
+      "peak_mem_GB": 0.100195328,
+      "energy_J_p50": 0.25188212301792223,
+      "avg_W_p50": 9.719999999999999,
+      "rails_W": {
+        "VDD_GPU_SOC": 3.81064,
+        "VDD_CPU_CV": 1.20336,
+        "VIN_SYS_5V0": 3.7560000000000002,
+        "VDDQ_VDD2_1V8AO": 0.95
+      }
+    },
+    "predictor_step[ctx=3 frames, B=100]": {
+      "n": 3,
+      "p50_ms": 1595.7287199998973,
+      "p99_ms": 1596.4080020898837,
+      "min_ms": 1595.2972430095542,
+      "max_ms": 1596.4218649896793,
+      "times_ms": [
+        1596.42,
+        1595.3,
+        1595.73
+      ],
+      "peak_mem_GB": 3.245781504,
+      "energy_J_p50": 36.41881601305024,
+      "avg_W_p50": 22.82885911865901,
+      "rails_W": {
+        "VDD_GPU_SOC": 12.813285517241379,
+        "VDD_CPU_CV": 0.0,
+        "VIN_SYS_5V0": 6.94976551724138,
+        "VDDQ_VDD2_1V8AO": 3.0656114285714287
+      }
+    }
+  },
+  "results": {},
+  "roofline": {
+    "peak_tflops": 15.498121872085846,
+    "peak_gbps": 129.48812409562018,
+    "ridge_flop_per_byte": 119.68759282234483,
+    "attention_flops_counted": false,
+    "stages": {
+      "encode[3+1 frames]": {
+        "flops": 39511941440,
+        "time_ms": 25.318702013464645,
+        "tflops_achieved": 1.5605832170617318,
+        "bytes_est_lo": 174169344,
+        "bytes_est_hi": 292183296,
+        "intensity_lo": 135.22998056671932,
+        "intensity_hi": 226.85933432694102,
+        "bound_est": "compute"
+      },
+      "predictor_step[ctx=3 frames, B=100]": {
+        "flops": 3520165017600,
+        "time_ms": 1595.7287199998973,
+        "tflops_achieved": 2.2059921423236815,
+        "bytes_est_lo": 5781006800,
+        "bytes_est_hi": 19057576400,
+        "intensity_lo": 184.7121031402503,
+        "intensity_hi": 608.9190238627639,
+        "bound_est": "compute"
+      }
+    }
+  }
+}

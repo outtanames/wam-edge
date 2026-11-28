@@ -1,0 +1,3 @@
+board,Dev_Mem,Mem_Bw,Num_Sm,Core_Per_SM,Freq,SingleFLOPs,L2Cache
+AGX_Orin_MAXN,64,190,16,128,1300,3475,4
+AGX_Thor_MAXN,128,256,20,128,1575,6370,32

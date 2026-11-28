@@ -1,0 +1,11 @@
+Thor description,predicted s (258 tokens)
+as_measured,9.152
+L2Cache=4,3.245
+Num_Sm=16,9.141
+Freq=1300,9.152
+Mem_Bw=190,7.256
+SingleFLOPs=3475,8.773
+"orin_like(L2,SM,freq,bw)",3.462
+Num_Sm=60,8.008
+SingleFLOPs=20000,2.648
+measured,4.322

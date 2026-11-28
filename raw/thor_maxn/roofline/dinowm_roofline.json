@@ -1,0 +1,94 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0",
+    "model": "DINO-WM (pusht)"
+  },
+  "args": {
+    "ckpt": "/data/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+    "device": "auto",
+    "dtype": "fp16",
+    "samples": 100,
+    "rollout": 2,
+    "cem_steps": 3,
+    "warmup": 1,
+    "repeat": 3,
+    "chunk": 0,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_maxn/roofline/dinowm_roofline.json",
+    "no_plan": true,
+    "roofline": true,
+    "fused": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "encode[3+1 frames]": {
+      "n": 3,
+      "p50_ms": 10.32494701212272,
+      "p99_ms": 10.48271817388013,
+      "min_ms": 10.308280005119741,
+      "max_ms": 10.485937993507832,
+      "times_ms": [
+        10.49,
+        10.31,
+        10.32
+      ],
+      "peak_mem_GB": 0.100195328
+    },
+    "predictor_step[ctx=3 frames, B=100]": {
+      "n": 3,
+      "p50_ms": 580.324403999839,
+      "p99_ms": 580.4647792020114,
+      "min_ms": 580.2078480191994,
+      "max_ms": 580.4676440020557,
+      "times_ms": [
+        580.32,
+        580.47,
+        580.21
+      ],
+      "peak_mem_GB": 3.270816256,
+      "energy_J_p50": 36.84861343742776,
+      "avg_W_p50": 63.48090857118861,
+      "rails_W": {
+        "VDD_GPU": 34.60101818181818,
+        "VDD_CPU_SOC_MSS": 14.425934545454545,
+        "VIN_SYS_5V0": 14.45917090909091
+      }
+    }
+  },
+  "results": {},
+  "roofline": {
+    "peak_tflops": 129.2551628467763,
+    "peak_gbps": 255.53107299082865,
+    "ridge_flop_per_byte": 505.8295311561402,
+    "attention_flops_counted": false,
+    "stages": {
+      "encode[3+1 frames]": {
+        "flops": 39511941440,
+        "time_ms": 10.32494701212272,
+        "tflops_achieved": 3.8268420548413724,
+        "bytes_est_lo": 174169344,
+        "bytes_est_hi": 292183296,
+        "intensity_lo": 135.22998056671932,
+        "intensity_hi": 226.85933432694102,
+        "bound_est": "memory"
+      },
+      "predictor_step[ctx=3 frames, B=100]": {
+        "flops": 3520165017600,
+        "time_ms": 580.324403999839,
+        "tflops_achieved": 6.065857291779473,
+        "bytes_est_lo": 5781006800,
+        "bytes_est_hi": 19057576400,
+        "intensity_lo": 184.7121031402503,
+        "intensity_hi": 608.9190238627639,
+        "bound_est": "ridge"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0",
+    "model": "DINO-WM (pusht)"
+  },
+  "args": {
+    "ckpt": "/data/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+    "device": "auto",
+    "dtype": "fp16",
+    "samples": 100,
+    "rollout": 2,
+    "cem_steps": 30,
+    "warmup": 1,
+    "repeat": 5,
+    "chunk": 50,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_maxn/sweep/dinowmfused_K_100x2x30_b50.json",
+    "no_plan": false,
+    "roofline": false,
+    "fused": true
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "encode[3+1 frames]": {
+      "n": 5,
+      "p50_ms": 10.28807699913159,
+      "p99_ms": 10.465661945054308,
+      "min_ms": 5.421842011855915,
+      "max_ms": 10.46780898468569,
+      "times_ms": [
+        10.47,
+        10.41,
+        10.29,
+        9.63,
+        5.42
+      ],
+      "peak_mem_GB": 0.100195328
+    },
+    "predictor_step[ctx=3 frames, B=100]": {
+      "n": 5,
+      "p50_ms": 229.42659599357285,
+      "p99_ms": 229.68988211941905,
+      "min_ms": 221.70317501877435,
+      "max_ms": 229.69920199830085,
+      "times_ms": [
+        221.7,
+        227.72,
+        229.43,
+        229.7,
+        229.47
+      ],
+      "peak_mem_GB": 0.952636928,
+      "energy_J_p50": 15.760223107162005,
+      "avg_W_p50": 68.69396740560764,
+      "rails_W": {
+        "VDD_GPU": 45.9996,
+        "VDD_CPU_SOC_MSS": 11.01184,
+        "VIN_SYS_5V0": 11.61888
+      }
+    },
+    "plan[CEM 100x2x30]": {
+      "n": 5,
+      "p50_ms": 14041.759612999158,
+      "p99_ms": 14043.400940268766,
+      "min_ms": 14036.506295989966,
+      "max_ms": 14043.431239988422,
+      "times_ms": [
+        14041.39,
+        14036.51,
+        14042.67,
+        14041.76,
+        14043.43
+      ],
+      "peak_mem_GB": 0.716997632,
+      "energy_J_p50": 1114.864295276039,
+      "avg_W_p50": 79.39843466381713,
+      "rails_W": {
+        "VDD_GPU": 53.315194686346864,
+        "VDD_CPU_SOC_MSS": 13.621390405904053,
+        "VIN_SYS_5V0": 12.573167232472324
+      }
+    }
+  },
+  "results": {
+    "cem_action_mean_abs": 1.4046821594238281
+  },
+  "roofline": null
+}

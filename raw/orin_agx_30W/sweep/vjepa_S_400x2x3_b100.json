@@ -1,0 +1,158 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "Orin",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MODE_30W 2"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/harness/checkpoints/vjepa2-ac-vitg.pt",
+    "device": "auto",
+    "dtype": "fp16",
+    "traj": "/dev/shm/user/harness/vjepa2/notebooks/franka_example_traj.npz",
+    "samples": 400,
+    "rollout": 2,
+    "cem_steps": 3,
+    "grid": 2,
+    "warmup": 1,
+    "repeat": 5,
+    "power": "auto",
+    "json": "/dev/shm/user/harness/results/orin_agx_30W/sweep/vjepa_S_400x2x3_b100.json",
+    "no_plan": false,
+    "img_size": 256,
+    "views": 1,
+    "chunk": 100,
+    "kv_cache": true,
+    "roofline": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "encode[2 frames x 1 views]": {
+      "n": 5,
+      "p50_ms": 296.50887999923725,
+      "p99_ms": 297.6993200391735,
+      "min_ms": 295.1698970009602,
+      "max_ms": 297.70928799916874,
+      "times_ms": [
+        295.17,
+        297.46,
+        296.51,
+        295.88,
+        297.71
+      ],
+      "peak_mem_GB": 2.657276928,
+      "energy_J_p50": 5.222266824113979,
+      "avg_W_p50": 17.61251408095236,
+      "rails_W": {
+        "VDD_GPU_SOC": 9.23312,
+        "VDD_CPU_CV": 1.2044,
+        "VIN_SYS_5V0": 5.276832000000001,
+        "VDDQ_VDD2_1V8AO": 1.90304
+      }
+    },
+    "predictor_grid[8 actions x 1 step]": {
+      "n": 5,
+      "p50_ms": 320.73385500007134,
+      "p99_ms": 321.94358464003017,
+      "min_ms": 318.73109200023464,
+      "max_ms": 321.9560620000266,
+      "times_ms": [
+        318.73,
+        320.73,
+        321.64,
+        321.96,
+        320.08
+      ],
+      "peak_mem_GB": 2.694148608,
+      "energy_J_p50": 7.632044773835542,
+      "avg_W_p50": 23.728226662458397,
+      "rails_W": {
+        "VDD_GPU_SOC": 12.312426666666667,
+        "VDD_CPU_CV": 1.2048000000000003,
+        "VIN_SYS_5V0": 7.106000000000001,
+        "VDDQ_VDD2_1V8AO": 3.088266666666667
+      }
+    },
+    "plan[CEM 400x2x3]": {
+      "n": 5,
+      "p50_ms": 102441.66940200012,
+      "p99_ms": 102675.34225252035,
+      "min_ms": 102419.49278399989,
+      "max_ms": 102684.44353300038,
+      "times_ms": [
+        102456.91,
+        102441.67,
+        102684.44,
+        102422.16,
+        102419.49
+      ],
+      "peak_mem_GB": 6.637871104,
+      "energy_J_p50": 2980.659244326265,
+      "avg_W_p50": 29.096160397675725,
+      "rails_W": {
+        "VDD_GPU_SOC": 15.441204485574303,
+        "VDD_CPU_CV": 1.1530319258046917,
+        "VIN_SYS_5V0": 8.493541034295047,
+        "VDDQ_VDD2_1V8AO": 4.011416178551986
+      }
+    },
+    "plan_kvcache[CEM 400x2x3]": {
+      "n": 5,
+      "p50_ms": 65929.12711999998,
+      "p99_ms": 65974.01276015924,
+      "min_ms": 65906.93612699943,
+      "max_ms": 65974.68486899925,
+      "times_ms": [
+        65957.88,
+        65914.44,
+        65906.94,
+        65974.68,
+        65929.13
+      ],
+      "peak_mem_GB": 8.417892352,
+      "energy_J_p50": 1906.2905163214486,
+      "avg_W_p50": 28.923974142086056,
+      "rails_W": {
+        "VDD_GPU_SOC": 15.574610305084747,
+        "VDD_CPU_CV": 0.9672720475785899,
+        "VIN_SYS_5V0": 8.416777996604415,
+        "VDDQ_VDD2_1V8AO": 3.962574681393373
+      }
+    }
+  },
+  "results": {
+    "gt_dxyz": [
+      0.09239999949932098,
+      0.03099999949336052,
+      0.08429999649524689
+    ],
+    "grid_argmin_dxyz": [
+      0.07500000298023224,
+      0.07500000298023224,
+      0.07500000298023224
+    ],
+    "cem_dxyz": [
+      0.07450000196695328,
+      0.07450000196695328,
+      0.0746999979019165
+    ],
+    "kv_cache_max_abs_diff": 0.390625,
+    "kv_cache_diff_stats": {
+      "max": 0.390625,
+      "mean": 0.001033703563734889,
+      "p99": 0.005859375,
+      "rel_mean": 0.0023622491862624884,
+      "scale": 0.4375929534435272
+    },
+    "cem_kvcache_dxyz": [
+      0.0746999979019165,
+      0.07460000365972519,
+      0.07440000027418137
+    ]
+  },
+  "roofline": null
+}

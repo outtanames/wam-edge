@@ -1,0 +1,76 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: 120W 1"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/cosmos/checkpoints/cosmos3edge_droid",
+    "device": "auto",
+    "steps": 1,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "image": "640x540",
+    "actions": 32,
+    "action_space": "joint_pos",
+    "instruction": "pick up the red block and place it in the bowl",
+    "warmup": 1,
+    "repeat": 3,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_120W/cosmos/steps1.json",
+    "nccl": false,
+    "count_flops": false,
+    "decode_video": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "preprocess": {
+      "n": 3,
+      "p50_ms": 10.033345010015182,
+      "p99_ms": 12.59187412186293,
+      "min_ms": 9.103730990318581,
+      "max_ms": 12.644089001696557,
+      "times_ms": [
+        12.64,
+        10.03,
+        9.1
+      ],
+      "peak_mem_GB": 8.148731392
+    },
+    "generate[32 actions x 1 steps, 640x540]": {
+      "n": 3,
+      "p50_ms": 680.271311008255,
+      "p99_ms": 881.9832645193674,
+      "min_ms": 662.9533439991064,
+      "max_ms": 886.099834999186,
+      "times_ms": [
+        662.95,
+        886.1,
+        680.27
+      ],
+      "peak_mem_GB": 8.680762368,
+      "energy_J_p50": 48.59706519414064,
+      "avg_W_p50": 68.4798517851979,
+      "rails_W": {
+        "VDD_GPU": 39.08942117647059,
+        "VDD_CPU_SOC_MSS": 15.683876923076923,
+        "VIN_SYS_5V0": 13.851331764705883
+      }
+    }
+  },
+  "results": {
+    "action_shape": [
+      33,
+      8
+    ],
+    "load_s": 4.616703987121582,
+    "actions_per_chunk": 32,
+    "seconds_of_motion_per_chunk": 2.1333333333333333
+  },
+  "model": "Cosmos3-Edge-Policy-DROID"
+}

@@ -1,0 +1,76 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/cosmos/checkpoints/cosmos3edge_droid",
+    "device": "auto",
+    "steps": 1,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "image": "320x192",
+    "actions": 32,
+    "action_space": "joint_pos",
+    "instruction": "pick up the red block and place it in the bowl",
+    "warmup": 1,
+    "repeat": 3,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_maxn/cosmos/res320x192_steps1.json",
+    "nccl": false,
+    "count_flops": false,
+    "decode_video": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "preprocess": {
+      "n": 3,
+      "p50_ms": 9.47896798606962,
+      "p99_ms": 10.010897297761403,
+      "min_ms": 9.101870004087687,
+      "max_ms": 10.02175299800001,
+      "times_ms": [
+        9.1,
+        10.02,
+        9.48
+      ],
+      "peak_mem_GB": 8.148731392
+    },
+    "generate[32 actions x 1 steps, 320x192]": {
+      "n": 3,
+      "p50_ms": 237.10186500102282,
+      "p99_ms": 241.83289437787607,
+      "min_ms": 235.57641298975796,
+      "max_ms": 241.92944599781185,
+      "times_ms": [
+        235.58,
+        241.93,
+        237.1
+      ],
+      "peak_mem_GB": 8.677575168,
+      "energy_J_p50": 12.286560575164032,
+      "avg_W_p50": 50.78571781326345,
+      "rails_W": {
+        "VDD_GPU": 27.634944,
+        "VDD_CPU_SOC_MSS": 11.96736,
+        "VIN_SYS_5V0": 10.952480000000001
+      }
+    }
+  },
+  "results": {
+    "action_shape": [
+      33,
+      8
+    ],
+    "load_s": 4.472633123397827,
+    "actions_per_chunk": 32,
+    "seconds_of_motion_per_chunk": 2.1333333333333333
+  },
+  "model": "Cosmos3-Edge-Policy-DROID"
+}

@@ -1,0 +1,106 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "Orin",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/cosmos/checkpoints/cosmos3edge_droid",
+    "device": "auto",
+    "steps": 4,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "image": "320x192",
+    "actions": 32,
+    "action_space": "joint_pos",
+    "instruction": "pick up the red block and place it in the bowl",
+    "warmup": 1,
+    "repeat": 3,
+    "power": "auto",
+    "json": "/home/user/results/orin_agx_maxn/cosmos/res320x192_decode.json",
+    "nccl": false,
+    "count_flops": false,
+    "decode_video": true
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "preprocess": {
+      "n": 3,
+      "p50_ms": 16.71272999374196,
+      "p99_ms": 16.904780595796183,
+      "min_ms": 16.56933402409777,
+      "max_ms": 16.908699995838106,
+      "times_ms": [
+        16.91,
+        16.57,
+        16.71
+      ],
+      "peak_mem_GB": 8.148731392,
+      "energy_J_p50": 0.3136163838601671,
+      "avg_W_p50": 18.76512,
+      "rails_W": {
+        "VDD_GPU_SOC": 6.4256,
+        "VDD_CPU_CV": 4.016,
+        "VIN_SYS_5V0": 6.42048,
+        "VDDQ_VDD2_1V8AO": 1.90304
+      }
+    },
+    "generate[32 actions x 4 steps, 320x192]": {
+      "n": 3,
+      "p50_ms": 1113.7648939911742,
+      "p99_ms": 1125.032887935522,
+      "min_ms": 1094.5103940030094,
+      "max_ms": 1125.2628469956107,
+      "times_ms": [
+        1125.26,
+        1113.76,
+        1094.51
+      ],
+      "peak_mem_GB": 8.677575168,
+      "energy_J_p50": 50.66116586865333,
+      "avg_W_p50": 45.9240115270594,
+      "rails_W": {
+        "VDD_GPU_SOC": 30.040703999999998,
+        "VDD_CPU_CV": 1.9032421052631578,
+        "VIN_SYS_5V0": 9.877184,
+        "VDDQ_VDD2_1V8AO": 4.201712
+      }
+    },
+    "decode_video[32+1 frames, 320x192]": {
+      "n": 3,
+      "p50_ms": 1744.2506449879147,
+      "p99_ms": 1744.9426769150887,
+      "min_ms": 1744.0424489905126,
+      "max_ms": 1744.9568000156432,
+      "times_ms": [
+        1744.96,
+        1744.04,
+        1744.25
+      ],
+      "peak_mem_GB": 8.942890496,
+      "energy_J_p50": 108.28547971948971,
+      "avg_W_p50": 62.088786762138476,
+      "rails_W": {
+        "VDD_GPU_SOC": 45.35591741935483,
+        "VDD_CPU_CV": 1.685496774193548,
+        "VIN_SYS_5V0": 10.492056774193552,
+        "VDDQ_VDD2_1V8AO": 4.584743225806451
+      }
+    }
+  },
+  "results": {
+    "action_shape": [
+      33,
+      8
+    ],
+    "load_s": 6.83836030960083,
+    "actions_per_chunk": 32,
+    "seconds_of_motion_per_chunk": 2.1333333333333333
+  },
+  "model": "Cosmos3-Edge-Policy-DROID"
+}

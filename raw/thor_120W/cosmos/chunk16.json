@@ -1,0 +1,76 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: 120W 1"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/cosmos/checkpoints/cosmos3edge_droid",
+    "device": "auto",
+    "steps": 4,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "image": "640x540",
+    "actions": 16,
+    "action_space": "joint_pos",
+    "instruction": "pick up the red block and place it in the bowl",
+    "warmup": 1,
+    "repeat": 3,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_120W/cosmos/chunk16.json",
+    "nccl": false,
+    "count_flops": false,
+    "decode_video": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "preprocess": {
+      "n": 3,
+      "p50_ms": 8.290375000797212,
+      "p99_ms": 9.491320895613171,
+      "min_ms": 7.8406739921774715,
+      "max_ms": 9.515829995507374,
+      "times_ms": [
+        7.84,
+        9.52,
+        8.29
+      ],
+      "peak_mem_GB": 8.148731392
+    },
+    "generate[16 actions x 4 steps, 640x540]": {
+      "n": 3,
+      "p50_ms": 771.8238730012672,
+      "p99_ms": 774.6622803079663,
+      "min_ms": 764.2267260089284,
+      "max_ms": 774.7202069876948,
+      "times_ms": [
+        771.82,
+        774.72,
+        764.23
+      ],
+      "peak_mem_GB": 8.602870272,
+      "energy_J_p50": 57.228176402681754,
+      "avg_W_p50": 73.86947685952218,
+      "rails_W": {
+        "VDD_GPU": 44.45373866666668,
+        "VDD_CPU_SOC_MSS": 15.135914666666663,
+        "VIN_SYS_5V0": 14.307455999999998
+      }
+    }
+  },
+  "results": {
+    "action_shape": [
+      17,
+      8
+    ],
+    "load_s": 4.338201284408569,
+    "actions_per_chunk": 16,
+    "seconds_of_motion_per_chunk": 1.0666666666666667
+  },
+  "model": "Cosmos3-Edge-Policy-DROID"
+}

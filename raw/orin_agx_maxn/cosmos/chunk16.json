@@ -1,0 +1,77 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "Orin",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0"
+  },
+  "args": {
+    "ckpt": "/dev/shm/user/cosmos/checkpoints/cosmos3edge_droid",
+    "device": "auto",
+    "steps": 4,
+    "guidance": 3.0,
+    "shift": 5.0,
+    "image": "640x540",
+    "actions": 16,
+    "action_space": "joint_pos",
+    "instruction": "pick up the red block and place it in the bowl",
+    "warmup": 1,
+    "repeat": 3,
+    "power": "auto",
+    "json": "/home/user/results/orin_agx_maxn/cosmos/chunk16.json",
+    "nccl": false,
+    "count_flops": false,
+    "decode_video": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "preprocess": {
+      "n": 3,
+      "p50_ms": 9.46681498317048,
+      "p99_ms": 11.06240788649302,
+      "min_ms": 8.533871005056426,
+      "max_ms": 11.09497100696899,
+      "times_ms": [
+        11.09,
+        9.47,
+        8.53
+      ],
+      "peak_mem_GB": 8.148731392
+    },
+    "generate[16 actions x 4 steps, 640x540]": {
+      "n": 3,
+      "p50_ms": 2254.139500990277,
+      "p99_ms": 2281.078225111123,
+      "min_ms": 2250.2792770101223,
+      "max_ms": 2281.6279949911404,
+      "times_ms": [
+        2281.63,
+        2254.14,
+        2250.28
+      ],
+      "peak_mem_GB": 8.602870272,
+      "energy_J_p50": 118.01670439666857,
+      "avg_W_p50": 52.355546027573745,
+      "rails_W": {
+        "VDD_GPU_SOC": 35.759788,
+        "VDD_CPU_CV": 1.4971919999999999,
+        "VIN_SYS_5V0": 10.52528,
+        "VDDQ_VDD2_1V8AO": 4.5923359999999995
+      }
+    }
+  },
+  "results": {
+    "action_shape": [
+      17,
+      8
+    ],
+    "load_s": 6.914612293243408,
+    "actions_per_chunk": 16,
+    "seconds_of_motion_per_chunk": 1.0666666666666667
+  },
+  "model": "Cosmos3-Edge-Policy-DROID"
+}

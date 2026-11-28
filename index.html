@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAM inference on edge hardware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css"></head><body>
+<nav id="toc" aria-label="Page sections"><p>On this page</p><a href="#overview">Overview</a><a href="#models">Models</a><a href="#scaling">Budget scaling</a><a href="#profile">Operator profile</a><a href="#model">Cross-board model</a><a href="#closed">Closed loop</a><a href="#material">Material</a><a class="ext sep" href="tables.html">Supplementary tables</a><a class="ext" href="data/index.html">Data (CSV)</a><a class="ext" href="raw/index.html">Raw results</a></nav>
+<main>
+<header class="title"><div class="wrap narrow"><h1>Characterizing World Action Model Inference on Edge Hardware</h1><p class="authors">Anonymous authors &middot; under double-blind review</p></div></header>
+<section id="overview" class="band first"><div class="wrap narrow"><h2>Overview</h2>
+<p>World action models choose robot actions by predicting how the world will respond to them. Latent-planning models such as V-JEPA&nbsp;2-AC and DINO-WM do this by search: a planner imagines the outcome of many candidate action sequences with a learned world model and keeps the best. How many candidates it tries, how far ahead it looks and how many rounds it repeats are set at deployment, and make the model run hundreds to tens of thousands of times per decision.</p>
+<p>These models have been benchmarked extensively for task performance on datacenter GPUs. This project measures what they cost in time, memory and energy on two embedded boards, explains where that time goes at the level of individual operators, and gives models that predict it.</p>
+<p>For V-JEPA&nbsp;2-AC on the AGX Orin, the vision encoder runs in 0.23 s. Planning takes 15 s at a small budget (100 candidates, horizon 2, 3 iterations) and 7 minutes at the budget its authors use (400 candidates, horizon 3, 10 iterations). The Thor is about twice as fast, at 7.8 s and 3.6 minutes.</p>
+<p>A cost model calibrated on one plan per board predicts 45 other plans with a mean error of 3.7% and 5.2%. Caching context that the released V-JEPA&nbsp;2-AC planner recomputes is 4.8 times faster at horizon 8, and fusing one attention operator and removing a redundant encode in DINO-WM is 3.1 times faster, with outputs unchanged.</p></div></section>
+
+<section id="models" class="band alt"><div class="wrap"><h2>The models</h2>
+<p class="lede">Both latent planners encode the current camera image and a goal image with a frozen vision encoder, roll a learned predictor forward under candidate action sequences, and score each sequence by how close its predicted final state is to the goal. They differ in size and in how the predictor's context is handled.</p>
+<figure class="card"><img src="figures/vjepa2ac_planning.png" alt="V-JEPA 2-AC planning diagram from the V-JEPA 2 paper"><figcaption><strong>V-JEPA&nbsp;2-AC.</strong> A 1.0-billion-parameter ViT-g encoder and a 305-million-parameter predictor with 258 tokens per frame. The predictor attends over all earlier frames of a rollout, so its context grows with the horizon. Actions are optimized with the cross-entropy method against an L1 distance to the goal representation.<br><span class="credit">Figure 6 of Assran et al., &ldquo;V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning,&rdquo; <a href="https://arxiv.org/abs/2506.09985">arXiv:2506.09985</a>, 2025. Reproduced under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, unmodified.</span></figcaption></figure>
+<figure class="card"><img src="figures/dinowm_architecture.png" alt="DINO-WM architecture diagram from the DINO-WM paper"><figcaption><strong>DINO-WM.</strong> A DINOv2 ViT-S encoder and a 20-million-parameter predictor over a fixed window of recent frames (588 tokens on Push-T), so the cost of a step does not grow with the horizon. Actions are optimized with the cross-entropy method against a distance to the encoded goal.<br><span class="credit">Figure 2 of Zhou et al., &ldquo;DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning,&rdquo; <a href="https://arxiv.org/abs/2411.04983">arXiv:2411.04983</a>, 2024. Reproduced under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; margins cropped.</span></figcaption></figure>
+<p>For comparison we also measure Cosmos&nbsp;3 Edge, a 4-billion-parameter policy that denoises video and actions jointly and does not search at inference. Its results are in the <a class="more" href="tables.html#cosmos">supplementary tables</a>.</p></div></section>
+
+<section id="scaling" class="band"><div class="wrap"><h2>Scaling with each budget setting</h2>
+<p class="lede">Plan time on both boards as candidates, horizon, iterations and execution batch are each varied alone. Markers are measurements; lines are the cost model, calibrated per board on the filled points only.</p>
+<figure class="card"><img src="figures/sweep_axes_boards.png" alt="Plan time against each budget setting on both boards"><figcaption>Candidates and iterations are linear. Horizon is quadratic for V-JEPA&nbsp;2-AC unless its context is cached. The execution batch changes memory, not time, except on the Thor, where small batches are faster.</figcaption></figure>
+<p><a class="more" href="tables.html#sweeps">All 69 plans per operating point &rarr;</a></p></div></section>
+
+<section id="profile" class="band alt"><div class="wrap"><h2>Operator profile of the predictor</h2>
+<p class="lede">One predictor call, profiled by operator class, with its kernels also run in isolation against each board's measured roof. Matrix multiplies are 96% of the arithmetic and run at each board's peak, but in half precision they take 34% of the call on the AGX Orin and 20% on the Thor. Position encoding takes 38% and 41%.</p>
+<figure class="card"><img src="figures/operator_profile.png" alt="Operator-level roofline, time shares, and model errors"><figcaption>Left: linear layers sit on each board's roof; the attention kernel does not. Middle: in half precision most of the call is position encoding and other tensor operations; in full precision the matrix multiplies dominate. Right: three models of step time, with open markers for a held-out board.</figcaption></figure>
+<p><a class="more" href="tables.html#profile">Operator shares, kernel rates and batch scaling &rarr;</a></p></div></section>
+
+<section id="model" class="band"><div class="wrap narrow"><h2>Predicting across boards</h2>
+<p>Scaling plan time by a board's compute peak fails across boards: the Thor's peak is 4.2 times the AGX Orin's, and it plans 2.0 times as fast. Splitting a predictor call into matrix-multiply work that runs at the peak and memory traffic that runs at the bandwidth fits all four operating points within 3%, predicts the Thor from the AGX Orin's two power modes within 12&ndash;25%, and predicts earlier measurements on a third board, never used in the fit, within 3% at its 25 W mode and 6&ndash;26% at its maximum mode.</p>
+<p>A learned per-operator predictor, NeuSight, is accurate on the AGX Orin in full precision and more than a factor of two off on the Thor; it has no half-precision mode.</p>
+<p><a class="more" href="tables.html#twoterm">Two-term model tables &rarr;</a> &nbsp; <a class="more" href="tables.html#neusight">NeuSight comparison &rarr;</a></p></div></section>
+
+<section id="closed" class="band alt"><div class="wrap"><h2>Closed-loop tasks</h2>
+<div class="two"><figure class="card"><img src="figures/pusht_frames.png" alt="Push-T frames from start to goal"><figcaption>Push-T: the agent (blue) pushes a T-shaped block toward a target pose. Success rises with search from 47% to 100%; replanning every two steps instead of five drops it to 40% at 300&times;10.</figcaption></figure>
+<figure class="card"><img src="figures/closed_loop_orin_agx_30W.png" alt="Wall: success against planning energy"><figcaption>Wall navigation: success against planning energy per episode. The authors' budget reaches 70%; a budget 33&times; smaller that replans every two steps reaches 84%.</figcaption></figure></div>
+<p class="lede">Both boards agree on success within three episodes on every Wall setting and within one on every Push-T setting.</p>
+<p><a class="more" href="tables.html#closed">Every closed-loop run &rarr;</a></p></div></section>
+
+<section id="material" class="band"><div class="wrap narrow"><h2>Supplementary material</h2>
+<ul><li><a href="tables.html">Supplementary tables</a>: every plan, profile and closed-loop run, with predictions and errors.</li><li><a href="data/index.html">Tables as CSV</a>, one file per table.</li><li><a href="raw/index.html">Raw results</a>: one JSON per run, with the software versions and power mode it was taken at.</li></ul>
+<h3>BibTeX</h3><pre><code>@misc{anonymous2026wamedge,
+  title  = {Characterizing World Action Model Inference on Edge Hardware},
+  author = {Anonymous},
+  year   = {2026},
+  note   = {Under review}
+}</code></pre></div></section>
+</main>
+<footer><div class="wrap"><p>Supplementary material for an anonymous submission under double-blind review.</p><p class="fine">No analytics or tracking scripts are used on this site. Page layout adapted from the Nerfies project-page template.</p></div></footer>
+<script>
+const toc=document.getElementById('toc');
+const links=[...toc.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(x=>io.observe(x));
+</script></body></html>

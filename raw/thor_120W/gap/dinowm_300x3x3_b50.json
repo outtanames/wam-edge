@@ -1,0 +1,98 @@
+{
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+  "device": "cuda",
+  "gpu": "NVIDIA Thor",
+  "cuda": "13.2",
+  "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+  "nvpmodel": "NV Power Mode: 120W 1",
+  "model": "DINO-WM (pusht)"
+ },
+ "args": {
+  "ckpt": "/data/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+  "device": "auto",
+  "dtype": "fp16",
+  "samples": 300,
+  "rollout": 3,
+  "cem_steps": 3,
+  "chunk": 50,
+  "warmup": 1,
+  "repeat": 3,
+  "no_compile": true,
+  "power": "auto",
+  "json": "/data/user/harness/results/thor_120W/gap/dinowm_300x3x3_b50.json"
+ },
+ "sdpa_check": {
+  "max_abs_diff": 0.015625,
+  "mean_abs_diff": 0.0008624030160717666,
+  "mean_abs_ref": 1.6386775970458984
+ },
+ "variants": {
+  "base": {
+   "plan_s": 18.36556055300025,
+   "times_s": [
+    18.362420493998798,
+    18.36556055300025,
+    18.3676757669964
+   ],
+   "encoder_s": 1.2936187569866888,
+   "predictor_s": 16.937120616006723,
+   "other_s": 0.1348211800068384,
+   "encoder_calls": 18,
+   "predictor_calls": 54,
+   "peak_mem_GB": 1.788938752,
+   "energy_J": 1103.5402012227369,
+   "speedup_vs_base": 1.0
+  },
+  "sdpa": {
+   "plan_s": 8.363983957999153,
+   "times_s": [
+    8.363983957999153,
+    8.363641462994565,
+    8.364064764995419
+   ],
+   "encoder_s": 1.2923505039871088,
+   "predictor_s": 6.943632162976428,
+   "other_s": 0.1280012910356163,
+   "encoder_calls": 18,
+   "predictor_calls": 54,
+   "peak_mem_GB": 0.61359616,
+   "energy_J": 548.7193565058271,
+   "speedup_vs_base": 2.1957909825300157
+  },
+  "enc1": {
+   "plan_s": 17.061670076000155,
+   "times_s": [
+    17.04735783200158,
+    17.061670076000155,
+    17.06498350900074
+   ],
+   "encoder_s": 0.006393281000782736,
+   "predictor_s": 16.93893870498141,
+   "other_s": 0.1163380900179618,
+   "encoder_calls": 1,
+   "predictor_calls": 54,
+   "peak_mem_GB": 1.789393408,
+   "energy_J": 1024.3271057546012,
+   "speedup_vs_base": 1.0764222066885596
+  },
+  "sdpa+enc1": {
+   "plan_s": 7.060586111001612,
+   "times_s": [
+    7.060548084999027,
+    7.0626249560009455,
+    7.060586111001612
+   ],
+   "encoder_s": 0.0063297170054283924,
+   "predictor_s": 6.942745462984021,
+   "other_s": 0.11151093101216247,
+   "encoder_calls": 1,
+   "predictor_calls": 54,
+   "peak_mem_GB": 0.614050816,
+   "energy_J": 456.96241740972715,
+   "speedup_vs_base": 2.6011382432378434
+  }
+ }
+}

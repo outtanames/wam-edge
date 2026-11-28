@@ -1,0 +1,294 @@
+{
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+  "device": "cuda",
+  "gpu": "Orin",
+  "cuda": "13.2",
+  "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN 0"
+ },
+ "args": {
+  "device": "auto",
+  "dtype": "fp32",
+  "batches": "100",
+  "json": "/dev/shm/user/harness/results/orin_agx_maxn/util/vjepa_util_fp32.json"
+ },
+ "batch_scaling": [
+  {
+   "ctx": 1,
+   "B": 100,
+   "s": 6.429134193982463,
+   "times_s": [
+    6.429134193982463,
+    6.4279883580165915,
+    6.427233310008887,
+    6.430139567994047,
+    6.4291596859984566
+   ],
+   "TFLOPS": 2.5496980232490563,
+   "ms_per_candidate": 64.29134193982463
+  },
+  {
+   "ctx": 2,
+   "B": 100,
+   "s": 12.442459626996424,
+   "times_s": [
+    12.442456210992532,
+    12.44469560898142,
+    12.44266796798911,
+    12.442150322021917,
+    12.442459626996424
+   ],
+   "TFLOPS": 2.7400854818469726,
+   "ms_per_candidate": 124.42459626996424
+  }
+ ],
+ "module_breakdown": {
+  "ctx1": {
+   "linear_other": 0.046173832030035555,
+   "layernorm": 0.06714511904283427,
+   "linear_attn": 1.7283562822267413,
+   "rope": 0.8239907322567888,
+   "sdpa": 0.3697209219390061,
+   "attention_total": 3.293279179924866,
+   "linear_mlp": 3.423002598952735,
+   "mlp_total": 3.541107749886578,
+   "total_hooked": 7.0445324589964,
+   "attention_core": 1.5649228976981249,
+   "attention_rest": 0.37121124350233003,
+   "mlp_other": 0.1181051509338431,
+   "unattributed": 0.09682657811208628
+  },
+  "ctx2": {
+   "linear_other": 0.08905125496676192,
+   "layernorm": 0.12261149589903653,
+   "linear_attn": 3.1373035457509104,
+   "rope": 1.2504458889306989,
+   "sdpa": 1.2198348830570467,
+   "attention_total": 6.283639246918028,
+   "linear_mlp": 6.176550810952904,
+   "mlp_total": 6.402282488998026,
+   "total_hooked": 13.080294516985305,
+   "attention_core": 3.146335701167118,
+   "attention_rest": 0.6760549291793723,
+   "mlp_other": 0.22573167804512195,
+   "unattributed": 0.18271003020345233
+  },
+  "ctx1_unhooked_s": 6.429452148004202
+ },
+ "kernels": [
+  {
+   "kernel": "qkv 1024->3072",
+   "ctx": 1,
+   "s": 0.048724185005994514,
+   "TFLOPS": 3.3313962004706674
+  },
+  {
+   "kernel": "proj 1024->1024",
+   "ctx": 1,
+   "s": 0.01634942801319994,
+   "TFLOPS": 3.3093831512831113
+  },
+  {
+   "kernel": "mlp 1024->4096",
+   "ctx": 1,
+   "s": 0.06482794799376279,
+   "TFLOPS": 3.33846887180237
+  },
+  {
+   "kernel": "mlp 4096->1024",
+   "ctx": 1,
+   "s": 0.07749286899343133,
+   "TFLOPS": 2.792851641850366
+  },
+  {
+   "kernel": "sdpa 16 heads x 64",
+   "ctx": 1,
+   "s": 0.012914266990264878,
+   "TFLOPS": 2.1112010786638375
+  },
+  {
+   "kernel": "layernorm",
+   "ctx": 1,
+   "s": 0.0012827619793824852,
+   "GB_per_s": 82.38223590854498
+  },
+  {
+   "kernel": "gelu",
+   "ctx": 1,
+   "s": 0.0012293199833948165,
+   "GB_per_s": 85.96362332626309
+  },
+  {
+   "kernel": "qkv 1024->3072",
+   "ctx": 2,
+   "s": 0.09699220702168532,
+   "TFLOPS": 3.3470640535833756
+  },
+  {
+   "kernel": "proj 1024->1024",
+   "ctx": 2,
+   "s": 0.032549477997235954,
+   "TFLOPS": 3.324570772200687
+  },
+  {
+   "kernel": "mlp 1024->4096",
+   "ctx": 2,
+   "s": 0.12914325098972768,
+   "TFLOPS": 3.351721204807133
+  },
+  {
+   "kernel": "mlp 4096->1024",
+   "ctx": 2,
+   "s": 0.12769674402079545,
+   "TFLOPS": 3.389688406851704
+  },
+  {
+   "kernel": "sdpa 16 heads x 64",
+   "ctx": 2,
+   "s": 0.041269124019891024,
+   "TFLOPS": 2.6426162461659146
+  },
+  {
+   "kernel": "layernorm",
+   "ctx": 2,
+   "s": 0.00243307399796322,
+   "GB_per_s": 86.86690177813284
+  },
+  {
+   "kernel": "gelu",
+   "ctx": 2,
+   "s": 0.0023756329901516438,
+   "GB_per_s": 88.96727772184569
+  },
+  {
+   "kernel": "matmul 512^2",
+   "s": 0.00024312151072081178,
+   "TFLOPS": 1.104120549449273
+  },
+  {
+   "kernel": "matmul 1024^2",
+   "s": 0.0008325180097017437,
+   "TFLOPS": 2.579504134414285
+  },
+  {
+   "kernel": "matmul 2048^2",
+   "s": 0.005209748487686738,
+   "TFLOPS": 3.297638883067904
+  },
+  {
+   "kernel": "matmul 4096^2",
+   "s": 0.040414670496829785,
+   "TFLOPS": 3.400719386856835
+  },
+  {
+   "kernel": "matmul 8192^2",
+   "s": 0.3166258909914177,
+   "TFLOPS": 3.472589131397984
+  }
+ ],
+ "gpu_busy": {
+  "mean_pct": 99.80234375,
+  "min_pct": 98.3,
+  "samples": 128,
+  "calls": 2
+ },
+ "profiler": {
+  "top": [
+   {
+    "op": "aten::linear",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 1.509032000001658,
+    "calls": 148
+   },
+   {
+    "op": "aten::view",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 4.033243999984893,
+    "calls": 2169
+   },
+   {
+    "op": "aten::t",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 0.4726090000030283,
+    "calls": 148
+   },
+   {
+    "op": "aten::transpose",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 0.6704669999933873,
+    "calls": 268
+   },
+   {
+    "op": "aten::as_strided",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 9.547886999982394,
+    "calls": 9058
+   },
+   {
+    "op": "aten::addmm",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 1377.7300100000014,
+    "calls": 76
+   },
+   {
+    "op": "aten::_unsafe_view",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 0.3032350000010107,
+    "calls": 172
+   },
+   {
+    "op": "aten::unsqueeze",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 4.299236999993039,
+    "calls": 1922
+   },
+   {
+    "op": "aten::cat",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 1422.1417090000064,
+    "calls": 1009
+   },
+   {
+    "op": "aten::flatten",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 2.098959000017788,
+    "calls": 938
+   },
+   {
+    "op": "aten::slice",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 5.744032000015873,
+    "calls": 1755
+   },
+   {
+    "op": "aten::to",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 0.012095999998445336,
+    "calls": 25
+   },
+   {
+    "op": "aten::_to_copy",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 0.030050000000000295,
+    "calls": 1
+   },
+   {
+    "op": "aten::empty_strided",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 0.010079999999999928,
+    "calls": 1
+   },
+   {
+    "op": "aten::copy_",
+    "self_gpu_ms": 0.0,
+    "self_cpu_ms": 1212.1599680000015,
+    "calls": 532
+   }
+  ],
+  "total_gpu_ms": 0.0,
+  "total_cpu_ms": 6327.7568539999975
+ }
+}

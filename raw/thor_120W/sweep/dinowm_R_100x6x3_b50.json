@@ -1,0 +1,102 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: 120W 1",
+    "model": "DINO-WM (pusht)"
+  },
+  "args": {
+    "ckpt": "/data/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+    "device": "auto",
+    "dtype": "fp16",
+    "samples": 100,
+    "rollout": 6,
+    "cem_steps": 3,
+    "warmup": 1,
+    "repeat": 5,
+    "chunk": 50,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_120W/sweep/dinowm_R_100x6x3_b50.json",
+    "no_plan": false,
+    "roofline": false,
+    "fused": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "encode[3+1 frames]": {
+      "n": 5,
+      "p50_ms": 10.305718999006785,
+      "p99_ms": 10.49416076100897,
+      "min_ms": 5.134989005455282,
+      "max_ms": 10.501386001124047,
+      "times_ms": [
+        10.5,
+        10.32,
+        10.31,
+        6.63,
+        5.13
+      ],
+      "peak_mem_GB": 0.100195328,
+      "energy_J_p50": 0.23516789772965946,
+      "avg_W_p50": 22.78592,
+      "rails_W": {
+        "VDD_GPU": 5.9112,
+        "VDD_CPU_SOC_MSS": 9.45792,
+        "VIN_SYS_5V0": 7.4168
+      }
+    },
+    "predictor_step[ctx=3 frames, B=100]": {
+      "n": 5,
+      "p50_ms": 624.8504749964923,
+      "p99_ms": 625.3106528805802,
+      "min_ms": 623.9049470023019,
+      "max_ms": 625.3157030005241,
+      "times_ms": [
+        623.9,
+        625.19,
+        625.32,
+        624.0,
+        624.85
+      ],
+      "peak_mem_GB": 3.270816256,
+      "energy_J_p50": 38.198978863434384,
+      "avg_W_p50": 61.08750936549305,
+      "rails_W": {
+        "VDD_GPU": 31.527946666666665,
+        "VDD_CPU_SOC_MSS": 14.753999999999998,
+        "VIN_SYS_5V0": 14.81010666666667
+      }
+    },
+    "plan[CEM 100x6x3]": {
+      "n": 5,
+      "p50_ms": 11846.442275003938,
+      "p99_ms": 11847.638042519975,
+      "min_ms": 11840.052248000575,
+      "max_ms": 11847.671565999917,
+      "times_ms": [
+        11846.44,
+        11846.83,
+        11843.0,
+        11840.05,
+        11847.67
+      ],
+      "peak_mem_GB": 1.955711488,
+      "energy_J_p50": 751.002649406462,
+      "avg_W_p50": 63.39269060695604,
+      "rails_W": {
+        "VDD_GPU": 32.06276106194691,
+        "VDD_CPU_SOC_MSS": 16.492809867841412,
+        "VIN_SYS_5V0": 14.879289203539825
+      }
+    }
+  },
+  "results": {
+    "cem_action_mean_abs": 0.2904529273509979
+  },
+  "roofline": null
+}

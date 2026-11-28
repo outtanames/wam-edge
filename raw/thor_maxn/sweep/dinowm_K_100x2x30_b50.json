@@ -1,0 +1,102 @@
+{
+  "env": {
+    "torch": "2.15.0+cu132",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "device": "cuda",
+    "gpu": "NVIDIA Thor",
+    "cuda": "13.2",
+    "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+    "nvpmodel": "NV Power Mode: MAXN 0",
+    "model": "DINO-WM (pusht)"
+  },
+  "args": {
+    "ckpt": "/data/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+    "device": "auto",
+    "dtype": "fp16",
+    "samples": 100,
+    "rollout": 2,
+    "cem_steps": 30,
+    "warmup": 1,
+    "repeat": 5,
+    "chunk": 50,
+    "power": "auto",
+    "json": "/data/user/harness/results/thor_maxn/sweep/dinowm_K_100x2x30_b50.json",
+    "no_plan": false,
+    "roofline": false,
+    "fused": false
+  },
+  "power_source": "hwmon",
+  "stages": {
+    "encode[3+1 frames]": {
+      "n": 5,
+      "p50_ms": 10.48078399617225,
+      "p99_ms": 10.585777912056074,
+      "min_ms": 5.323100020177662,
+      "max_ms": 10.58992199250497,
+      "times_ms": [
+        10.48,
+        10.49,
+        10.59,
+        5.92,
+        5.32
+      ],
+      "peak_mem_GB": 0.100195328,
+      "energy_J_p50": 0.24237705140189733,
+      "avg_W_p50": 22.88752,
+      "rails_W": {
+        "VDD_GPU": 5.9112,
+        "VDD_CPU_SOC_MSS": 9.45792,
+        "VIN_SYS_5V0": 7.5184
+      }
+    },
+    "predictor_step[ctx=3 frames, B=100]": {
+      "n": 5,
+      "p50_ms": 580.3881920001004,
+      "p99_ms": 581.3904908031691,
+      "min_ms": 579.6012060018256,
+      "max_ms": 581.4307800028473,
+      "times_ms": [
+        579.6,
+        580.13,
+        581.43,
+        580.42,
+        580.39
+      ],
+      "peak_mem_GB": 3.270816256,
+      "energy_J_p50": 39.49309224922303,
+      "avg_W_p50": 67.92397927235574,
+      "rails_W": {
+        "VDD_GPU": 36.89681454545455,
+        "VDD_CPU_SOC_MSS": 15.445178181818182,
+        "VIN_SYS_5V0": 15.604509090909088
+      }
+    },
+    "plan[CEM 100x2x30]": {
+      "n": 5,
+      "p50_ms": 39488.35544401663,
+      "p99_ms": 39494.67954607564,
+      "min_ms": 39484.69833697891,
+      "max_ms": 39494.924319995334,
+      "times_ms": [
+        39484.7,
+        39485.41,
+        39488.36,
+        39488.8,
+        39494.92
+      ],
+      "peak_mem_GB": 1.892340224,
+      "energy_J_p50": 2843.6544748872134,
+      "avg_W_p50": 72.01786148224761,
+      "rails_W": {
+        "VDD_GPU": 38.574976719576725,
+        "VDD_CPU_SOC_MSS": 17.678402955145117,
+        "VIN_SYS_5V0": 15.771900105820102
+      }
+    }
+  },
+  "results": {
+    "cem_action_mean_abs": 1.4094009399414062
+  },
+  "roofline": null
+}

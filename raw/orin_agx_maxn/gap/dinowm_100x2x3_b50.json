@@ -1,0 +1,115 @@
+{
+ "env": {
+  "torch": "2.15.0+cu132",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+  "device": "cuda",
+  "gpu": "Orin",
+  "cuda": "13.2",
+  "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN 0",
+  "model": "DINO-WM (pusht)"
+ },
+ "args": {
+  "ckpt": "/dev/shm/user/harness/checkpoints/dino_wm/outputs/pusht/checkpoints/model_latest.pth",
+  "device": "auto",
+  "dtype": "fp16",
+  "samples": 100,
+  "rollout": 2,
+  "cem_steps": 3,
+  "chunk": 50,
+  "warmup": 1,
+  "repeat": 3,
+  "no_compile": false,
+  "power": "auto",
+  "json": "/dev/shm/user/harness/results/orin_agx_maxn/gap/dinowm_100x2x3_b50.json"
+ },
+ "sdpa_check": {
+  "max_abs_diff": 0.015625,
+  "mean_abs_diff": 0.0008425389532931149,
+  "mean_abs_ref": 1.634997010231018
+ },
+ "variants": {
+  "base": {
+   "plan_s": 6.109479740000097,
+   "times_s": [
+    6.110714829002973,
+    6.10850101300457,
+    6.109479740000097
+   ],
+   "encoder_s": 0.6776373639731901,
+   "predictor_s": 5.386739853958716,
+   "other_s": 0.04510252206819132,
+   "encoder_calls": 6,
+   "predictor_calls": 12,
+   "peak_mem_GB": 1.748018688,
+   "energy_J": 297.8782086929008,
+   "speedup_vs_base": 1.0
+  },
+  "sdpa": {
+   "plan_s": 2.646700844008592,
+   "times_s": [
+    2.6457226280035684,
+    2.6504998870077543,
+    2.646700844008592
+   ],
+   "encoder_s": 0.6789340149844065,
+   "predictor_s": 1.9224799200310372,
+   "other_s": 0.045286908993148245,
+   "encoder_calls": 6,
+   "predictor_calls": 12,
+   "peak_mem_GB": 0.597710848,
+   "energy_J": 140.32266695602848,
+   "speedup_vs_base": 2.3083378515672788
+  },
+  "enc1": {
+   "plan_s": 5.453273248000187,
+   "times_s": [
+    5.452971806997084,
+    5.453273248000187,
+    5.454110724997008
+   ],
+   "encoder_s": 0.028588068002136424,
+   "predictor_s": 5.380594890026259,
+   "other_s": 0.04409028997179121,
+   "encoder_calls": 1,
+   "predictor_calls": 12,
+   "peak_mem_GB": 1.748473344,
+   "energy_J": 256.6161498770774,
+   "speedup_vs_base": 1.120332589649813
+  },
+  "sdpa+enc1": {
+   "plan_s": 1.9957601990026888,
+   "times_s": [
+    1.9957601990026888,
+    1.9928295480058296,
+    1.9959137679979904
+   ],
+   "encoder_s": 0.029513357003452256,
+   "predictor_s": 1.9218116529955296,
+   "other_s": 0.04443518900370691,
+   "encoder_calls": 1,
+   "predictor_calls": 12,
+   "peak_mem_GB": 0.598165504,
+   "energy_J": 98.6653262987653,
+   "speedup_vs_base": 3.0612293716715544
+  },
+  "sdpa+enc1+compile": {
+   "plan_s": 1.7317940500070108,
+   "times_s": [
+    1.7303696220042184,
+    1.7317940500070108,
+    1.7369686249876395
+   ],
+   "encoder_s": 0.030913208989659324,
+   "predictor_s": 1.657167613011552,
+   "other_s": 0.043713228005799465,
+   "encoder_calls": 1,
+   "predictor_calls": 12,
+   "peak_mem_GB": 0.598522368,
+   "energy_J": 92.93283473767858,
+   "compile_s": 32.63534668101056,
+   "speedup_vs_base": 3.527832735061865
+  }
+ }
+}
