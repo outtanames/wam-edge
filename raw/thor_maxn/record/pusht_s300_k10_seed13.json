@@ -1,0 +1,107 @@
+{
+ "model": "pusht",
+ "env": "pusht",
+ "args": {
+  "model": "pusht",
+  "goal_source": null,
+  "ckpt_base": "/data/user/harness/checkpoints/dino_wm",
+  "n_evals": 1,
+  "seed": 13,
+  "S": 300,
+  "R": 5,
+  "K": 10,
+  "topk": 30,
+  "n_taken": 5,
+  "max_iter": 6,
+  "chunk": 100,
+  "alpha": 1.0,
+  "skip_done": true,
+  "encode_once": true,
+  "sdpa": true,
+  "adapt": null,
+  "early_stop_tol": 0.0,
+  "door_space": 4,
+  "wall_width": 6,
+  "door_y": null,
+  "wall_x": null,
+  "device": "auto",
+  "dtype": "fp16",
+  "power": "auto",
+  "decode": false,
+  "json": "/data/user/harness/results/thor_maxn/record/pusht_s300_k10_seed13.json",
+  "record": "/data/user/harness/results/thor_maxn/record/pusht_s300_k10_seed13.npz"
+ },
+ "env_info": {
+  "torch": "2.15.0+cu132",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+  "device": "cuda",
+  "gpu": "NVIDIA Thor",
+  "cuda": "13.2",
+  "l4t": "# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN 0"
+ },
+ "budget": {
+  "S": 300,
+  "R": 5,
+  "K": 10,
+  "chunk": 100,
+  "topk": 30,
+  "n_taken": 5,
+  "max_iter": 6,
+  "early_stop_tol": 0.0,
+  "alpha": 1.0,
+  "skip_done": true,
+  "encode_once": true,
+  "sdpa": true,
+  "dtype": "fp16",
+  "adapt": null
+ },
+ "geometry": [],
+ "start": [
+  [
+   70.2625732421875,
+   278.6392517089844,
+   151.05450439453125,
+   335.4094543457031,
+   1.8772084712982178,
+   -59.38241195678711,
+   107.3502197265625
+  ]
+ ],
+ "goal": [
+  [
+   13.80408000946045,
+   455.88568115234375,
+   156.13232421875,
+   357.3107604980469,
+   0.8115105628967285,
+   13.281469345092773,
+   80.0091781616211
+  ]
+ ],
+ "door_offset": [],
+ "success": [
+  true
+ ],
+ "success_rate": 1.0,
+ "decisions": [
+  1
+ ],
+ "cem_iters": [
+  10
+ ],
+ "plan_wall_s": 28.439631759014446,
+ "rollout_s": 27.782237896171864,
+ "rollout_calls": 31,
+ "predictor_rows": 15005,
+ "state_dist_per_decision": [
+  [
+   7.045051097869873
+  ]
+ ],
+ "escalated": null,
+ "best_cost": null,
+ "energy_J": 2152.9021334949384,
+ "avg_W": 75.70077389671327
+}
